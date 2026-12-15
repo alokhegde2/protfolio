@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alok Hegde — Mobile &amp; Web App Developer</title>
+  <meta name="description" content="Alok Hegde is a full-stack developer from Mangaluru, India, building mobile apps with React Native (Expo) and Flutter, and web apps with React, Next.js and Angular. Available for freelance projects." />
+  <meta property="og:title" content="Alok Hegde — Mobile &amp; Web App Developer" />
+  <meta property="og:description" content="I design and build mobile and web apps that are ready for real users. Available for freelance work." />
+  <meta name="theme-color" content="#0a0a0c" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230a0a0c'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23d6ff5f'>ah</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" aria-label="Alok Hegde, back to top">
+      <span class="logo-mark">ah</span>
+      <span class="nav__name">Alok Hegde</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+    </nav>
+    <a href="#contact" class="btn btn--small btn--light">Start a project</a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-menu" aria-hidden="true">
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+      <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <p class="status reveal"><span class="status__dot"></span>Available for freelance projects</p>
+
+        <h1 class="hero__title">
+          <span class="line"><span class="reveal-up">I build mobile</span></span>
+          <span class="line"><span class="reveal-up">&amp; web apps</span></span>
+          <span class="line"><span class="reveal-up"><em>people enjoy</em> using.</span></span>
+        </h1>
+
+        <div class="hero__bottom">
+          <p class="hero__lead reveal">
+            I'm Alok, a full-stack developer from Mangaluru, India. I take products from Figma to the App Store, Play Store and the web, with clean code and close attention to detail.
+          </p>
+          <div class="hero__actions reveal">
+            <a href="#work" class="btn btn--accent">See my work <span class="arrow">↓</span></a>
+            <a href="#contact" class="btn btn--ghost">Let's talk</a>
+          </div>
+        </div>
+
+        <div class="hero__meta reveal">
+          <div><span class="mono">Based in</span>Mangaluru, India · Remote worldwide</div>
+          <div><span class="mono">Focus</span>React Native, Expo, Supabase, Firebase</div>
+          <div><span class="mono">Currently</span>Shipping 2 mobile apps to launch</div>
+        </div>
+      </div>
+
+      <!-- marquee -->
+      <div class="marquee" aria-label="Technologies I work with">
+        <div class="marquee__track">
+          <span>React Native</span><i>✦</i><span>Expo</span><i>✦</i><span>Supabase</span><i>✦</i><span>Next.js</span><i>✦</i><span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Flutter</span><i>✦</i><span>Firebase</span><i>✦</i><span>Node.js</span><i>✦</i><span>Angular</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Tailwind CSS</span><i>✦</i>
+          <span aria-hidden="true">React Native</span><i>✦</i><span aria-hidden="true">Expo</span><i>✦</i><span aria-hidden="true">Supabase</span><i>✦</i><span aria-hidden="true">Next.js</span><i>✦</i><span aria-hidden="true">React</span><i>✦</i><span aria-hidden="true">TypeScript</span><i>✦</i><span aria-hidden="true">Flutter</span><i>✦</i><span aria-hidden="true">Firebase</span><i>✦</i><span aria-hidden="true">Node.js</span><i>✦</i><span aria-hidden="true">Angular</span><i>✦</i><span aria-hidden="true">PostgreSQL</span><i>✦</i><span aria-hidden="true">Tailwind CSS</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED WORK ============ -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal"><span class="mono">01</span> Selected work</p>
+          <h2 class="section__title reveal">Now building, <em>almost live.</em></h2>
+          <p class="section__sub reveal">Two mobile apps I'm building with React Native and Expo, one on Supabase and one on Firebase. Both are close to public launch.</p>
+        </div>
+
+        <!-- TrustBro case study -->
+        <article class="case case--trustbro reveal">
+          <div class="case__info">
+            <div class="case__tags">
+              <span class="tag tag--live"><span class="pulse"></span>Pre-launch</span>
+              <span class="tag">iOS &amp; Android</span>
+              <span class="tag">Food-tech</span>
+            </div>
+            <h3 class="case__title">TrustBro</h3>
+            <p class="case__tagline">“Scan the label. Know the truth.”</p>
+            <p class="case__desc">
+              A packaged-food scanner for India. Point your phone at a barcode or label and get a clear verdict, from Excellent to Avoid, with every ingredient explained and every rule linked to its source: FSSAI, the EU and the US FDA.
+            </p>
+
+            <dl class="case__facts">
+              <div><dt>My role</dt><dd>Mobile app developer</dd></div>
+              <div><dt>Stack</dt><dd>React Native · Expo · Supabase</dd></div>
+              <div><dt>Screens</dt><dd>50+ designed flows</dd></div>
+              <div><dt>Status</dt><dd>Invite-only beta</dd></div>
+            </dl>
+
+            <ul class="case__features">
+              <li><span>01</span>Barcode, label-photo and paste-text scanning</li>
+              <li><span>02</span>Product score with a “Why this rating” breakdown</li>
+              <li><span>03</span>Ingredient pages with regulatory status by region</li>
+              <li><span>04</span>Cleaner alternatives, cart and scan history</li>
+              <li><span>05</span>Email &amp; Google sign-in, OTP verification and 2FA</li>
+            </ul>
+
+            <a href="https://trustbro-ivory.vercel.app/" target="_blank" rel="noopener" class="btn btn--light">Visit TrustBro <span class="arrow">↗</span></a>
+          </div>
+
+          <div class="case__visual" aria-label="TrustBro app screens">
+            <div class="case__glow" aria-hidden="true"></div>
+            <div class="phone phone--back phone--left" data-parallax="0.06">
+              <img src="assets/trustbro/scan.png" alt="TrustBro scan screen with barcode viewfinder" loading="lazy" />
+            </div>
+            <div class="phone phone--front" data-parallax="-0.04">
+              <div class="phone__screens">
+                <img src="assets/trustbro/welcome.png" alt="TrustBro welcome screen with the Bro mascot" class="is-active" />
+                <img src="assets/trustbro/home.png" alt="TrustBro home screen" loading="lazy" />
+                <img src="assets/trustbro/product.png" alt="TrustBro product result with an Excellent score" loading="lazy" />
+                <img src="assets/trustbro/alternatives.png" alt="TrustBro cleaner alternatives list" loading="lazy" />
+              </div>
+              <div class="phone__dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="phone phone--back phone--right" data-parallax="0.09">
+              <img src="assets/trustbro/ingredient.png" alt="TrustBro ingredient detail for TBHQ, rated Avoid" loading="lazy" />
+            </div>
+            <div class="float-chip float-chip--a" data-parallax="-0.12">😍 Excellent · 98</div>
+            <div class="float-chip float-chip--b" data-parallax="0.14">⚠️ INS 319 · Avoid</div>
+          </div>
+        </article>
+
+        <!-- Vriddhi case study -->
+        <article class="case case--vriddhi reveal">
+          <div class="case__info">
+            <div class="case__tags">
+              <span class="tag tag--live"><span class="pulse"></span>Pre-launch</span>
+              <span class="tag">iOS &amp; Android</span>
+              <span class="tag">Fintech · Gold</span>
+            </div>
+            <h3 class="case__title">Vriddhi</h3>
+            <p class="case__tagline">Save in real 24K gold, on autopilot.</p>
+            <p class="case__desc">
+              A gold savings app for India. Users pick a scheme (6 months, 1 year, 2 years and more), set up an auto-debit mandate once, and small daily, weekly or monthly payments buy pure 24K gold at the day's price.
+            </p>
+
+            <dl class="case__facts">
+              <div><dt>My role</dt><dd>Mobile app developer</dd></div>
+              <div><dt>Stack</dt><dd>React Native · Expo · Firebase</dd></div>
+              <div><dt>Payments</dt><dd>Razorpay · UPI Autopay · eNACH</dd></div>
+              <div><dt>Status</dt><dd>Launching soon</dd></div>
+            </dl>
+
+            <ul class="case__features">
+              <li><span>01</span>Gold schemes with a SIP calculator and watchlist</li>
+              <li><span>02</span>Auto-debit mandates through UPI Autopay and eNACH</li>
+              <li><span>03</span>Wallet with live gold value and per-scheme transactions</li>
+              <li><span>04</span>Admin panel to set the daily gold price</li>
+              <li><span>05</span>Money and gold stored as exact integers, guarded by strict server rules</li>
+            </ul>
+          </div>
+
+          <div class="case__visual case__visual--vriddhi" aria-label="Vriddhi app preview">
+            <div class="case__glow case__glow--vriddhi" aria-hidden="true"></div>
+            <div class="phone phone--front phone--ui" data-parallax="-0.04">
+              <div class="ui">
+                <div class="ui__top"><span>9:41</span><span>●●●</span></div>
+                <div class="ui__head">
+                  <div><p class="ui__hello">Good evening,</p><p class="ui__name">Priya</p></div>
+                  <span class="ui__logo">V</span>
+                </div>
+
+                <div class="ui__price">
+                  <p class="ui__label">Gold price today</p>
+                  <p class="ui__balance">₹<span data-count="7845">0</span><small>/g</small></p>
+                  <p class="ui__sub">24K · per gram</p>
+                  <span class="ui__shine" aria-hidden="true"></span>
+                </div>
+
+                <p class="ui__section">Your gold</p>
+                <div class="ui__wallet">
+                  <div><small>Gold held</small><b>3.2140 g</b></div>
+                  <div><small>Current value</small><b>₹25,214</b></div>
+                </div>
+                <svg class="ui__chart" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#c9971c" stop-opacity=".35" />
+                      <stop offset="1" stop-color="#c9971c" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path class="ui__area" d="M0,66 C30,62 45,50 70,52 C95,54 110,38 140,40 C170,42 185,22 215,26 C245,30 265,12 300,8 L300,80 L0,80 Z" fill="url(#g)" />
+                  <path class="ui__line" d="M0,66 C30,62 45,50 70,52 C95,54 110,38 140,40 C170,42 185,22 215,26 C245,30 265,12 300,8" fill="none" stroke="#c9971c" stroke-width="2.5" />
+                </svg>
+
+                <p class="ui__section">Schemes</p>
+                <div class="ui__scheme">
+                  <div><b>Daily Gold Saver</b><small>12 months · Daily · from ₹10</small></div>
+                  <span>Join</span>
+                </div>
+              </div>
+            </div>
+            <div class="float-card" data-parallax="0.12">
+              <p class="mono">Autopay</p>
+              <p class="float-card__big">₹50<small> / day</small></p>
+              <p class="float-card__ok">✓ Mandate active</p>
+            </div>
+            <div class="float-chip float-chip--gold" data-parallax="-0.12">🪙 +0.0064 g bought</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PREVIOUS WORK ============ -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section__head section__head--row">
+          <h2 class="section__title section__title--sm reveal">More shipped projects</h2>
+          <p class="section__sub reveal">Websites, business apps and internal tools built for clients.</p>
+        </div>
+
+        <div class="projects">
+          <a class="project reveal" href="https://www.zoeenergysolutions.com/" target="_blank" rel="noopener">
+            <div class="project__top"><span class="mono">Web · Solar EPC</span><span class="project__arrow">↗</span></div>
+            <h3>ZOE Energy Solutions</h3>
+            <p>Company website with an interactive solar yield estimator that turns visitors into leads.</p>
+            <div class="project__stack"><span>Next.js</span><span>React</span><span>Tailwind</span></div>
+          </a>
+          <div class="project reveal">
+            <div class="project__top"><span class="mono">Mobile · Business</span></div>
+            <h3>MK Curtains</h3>
+            <p>A mobile workflow that tracks curtain orders from first measurement to final fitting.</p>
+            <div class="project__stack"><span>Flutter</span><span>Firebase</span></div>
+          </div>
+          <div class="project reveal">
+            <div class="project__top"><span class="mono">Mobile · Community</span></div>
+            <h3>Call for Prayer</h3>
+            <p>Plays the azan automatically at scheduled prayer times on every device with the app installed.</p>
+            <div class="project__stack"><span>Flutter</span><span>Firebase</span></div>
+          </div>
+          <div class="project reveal">
+            <div class="project__top"><span class="mono">Enterprise · Oil &amp; gas</span></div>
+            <h3>Offshore Travel &amp; Training</h3>
+            <p>Internal software for an oil and gas client covering offshore travel and employee training workflows.</p>
+            <div class="project__stack"><span>Angular</span><span>Node.js</span><span>SQL Server</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal"><span class="mono">02</span> Services</p>
+          <h2 class="section__title reveal">What I can <em>build for you.</em></h2>
+        </div>
+
+        <div class="services">
+          <div class="service reveal">
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>
+            </div>
+            <h3>Mobile apps</h3>
+            <p>Cross-platform iOS and Android apps with React Native (Expo) or Flutter. From first screen to store release, including auth, payments, push notifications and over-the-air updates.</p>
+            <ul><li>React Native · Expo</li><li>Flutter</li><li>App Store &amp; Play Store release</li></ul>
+          </div>
+          <div class="service reveal">
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg>
+            </div>
+            <h3>Web apps &amp; websites</h3>
+            <p>Fast, SEO-friendly websites and full web applications: dashboards, admin panels, customer portals and landing pages that convert.</p>
+            <ul><li>Next.js · React · Angular</li><li>TypeScript · Tailwind</li><li>Responsive &amp; accessible</li></ul>
+          </div>
+          <div class="service reveal">
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+            </div>
+            <h3>Backend &amp; APIs</h3>
+            <p>Databases, auth, storage and APIs that scale with you. Supabase and Firebase for speed, or custom Node.js, Python and .NET services when you need them.</p>
+            <ul><li>Supabase · Firebase</li><li>Node.js · Python · .NET</li><li>PostgreSQL · SQL Server</li></ul>
+          </div>
+          <div class="service reveal">
+            <div class="service__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+            </div>
+            <h3>AI integration</h3>
+            <p>Practical AI features inside your product: reading documents and labels, extracting data from invoices and forms, and automating repetitive work.</p>
+            <ul><li>Document understanding</li><li>Workflow automation</li><li>Human-in-the-loop review</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section section--dark" id="process">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow reveal"><span class="mono">03</span> How we'll work</p>
+          <h2 class="section__title reveal">A simple process, <em>no surprises.</em></h2>
+        </div>
+
+        <ol class="process">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Discover</h3>
+            <p>A free call to understand your idea, users and goals. You get a clear scope, timeline and fixed quote.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Design</h3>
+            <p>I work from your Figma, or we shape the screens together, so you see the product before code is written.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Build</h3>
+            <p>Weekly updates with test builds on your own phone. You always know where things stand.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <h3>Launch &amp; support</h3>
+            <p>Store submission, deployment and handover, plus support after launch while real users arrive.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="about__left">
+          <p class="eyebrow reveal"><span class="mono">04</span> About</p>
+          <h2 class="section__title reveal">Engineer by day, <em>builder</em> by choice.</h2>
+        </div>
+        <div class="about__right">
+          <p class="about__big reveal">
+            I write software for the oil and gas industry in my full-time role, and partner with founders and businesses on freelance projects in Mangaluru and remotely.
+          </p>
+          <p class="reveal">
+            Enterprise work taught me to build things that are reliable. Startup work taught me to move fast. I bring both to every project: production-ready code, honest timelines and an app you'll be proud to put in front of users.
+          </p>
+
+          <div class="stats">
+            <div class="stat reveal"><span class="stat__num" data-count="4">0</span><span class="stat__label">Client projects shipped</span></div>
+            <div class="stat reveal"><span class="stat__num">2</span><span class="stat__label">Mobile apps nearing launch</span></div>
+            <div class="stat reveal"><span class="stat__num">iOS+<br/>Android</span><span class="stat__label">From a single codebase</span></div>
+          </div>
+
+          <div class="stack reveal">
+            <p class="mono">Toolbox</p>
+            <div class="stack__list">
+              <span>React Native</span><span>Expo</span><span>Flutter</span><span>React</span><span>Next.js</span><span>Angular</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>Firebase</span><span>Razorpay</span><span>PostgreSQL</span><span>SQL Server</span><span>MongoDB</span><span>Node.js</span><span>Fastify</span><span>Python</span><span>ASP.NET</span><span>Electron</span><span>Azure</span><span>Figma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact__card reveal">
+          <div class="contact__orb" aria-hidden="true"></div>
+          <div class="contact__left">
+            <p class="eyebrow"><span class="mono">05</span> Contact</p>
+            <h2 class="contact__title">Have an app idea? <em>Let's build it.</em></h2>
+            <p class="contact__sub">Tell me about your project and I'll get back to you with next steps.</p>
+            <div class="contact__links">
+              <a href="mailto:alokhegde2@gmail.com" class="contact__link">
+                <span class="mono">Email</span>alokhegde2@gmail.com<span class="arrow">↗</span>
+              </a>
+              <a href="https://wa.me/919739245041" target="_blank" rel="noopener" class="contact__link">
+                <span class="mono">WhatsApp</span>+91 97392 45041<span class="arrow">↗</span>
+              </a>
+              <a href="https://www.linkedin.com/in/alok-hegde-199446197/" target="_blank" rel="noopener" class="contact__link">
+                <span class="mono">LinkedIn</span>Alok Hegde<span class="arrow">↗</span>
+              </a>
+              <a href="https://github.com/alokhegde2" target="_blank" rel="noopener" class="contact__link">
+                <span class="mono">GitHub</span>@alokhegde2<span class="arrow">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <fieldset class="field">
+              <legend>What do you need?</legend>
+              <div class="chips">
+                <label><input type="checkbox" name="type" value="Mobile app" /><span>Mobile app</span></label>
+                <label><input type="checkbox" name="type" value="Web app" /><span>Web app</span></label>
+                <label><input type="checkbox" name="type" value="Website" /><span>Website</span></label>
+                <label><input type="checkbox" name="type" value="Backend / API" /><span>Backend / API</span></label>
+                <label><input type="checkbox" name="type" value="AI integration" /><span>AI integration</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="f-budget">Budget</label>
+              <select id="f-budget" name="budget">
+                <option value="">Select a range</option>
+                <option>Under $3,000</option>
+                <option>$3,000 – $5,000</option>
+                <option>$5,000 – $10,000</option>
+                <option>Over $10,000</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-msg">Project details</label>
+              <textarea id="f-msg" name="message" rows="4" required placeholder="What are you building, and when do you need it?"></textarea>
+            </div>
+            <button type="submit" class="btn btn--accent btn--full">Send message <span class="arrow">→</span></button>
+            <p class="form__note" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__big" aria-hidden="true">Alok Hegde</p>
+      <div class="footer__row">
+        <span>© <span id="year"></span> Alok Hegde · Mangaluru, India</span>
+        <span class="footer__time">Local time <span id="local-time" class="mono">--:--</span> IST</span>
+        <a href="#top" class="footer__top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
