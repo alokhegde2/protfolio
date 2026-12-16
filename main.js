@@ -114,36 +114,139 @@
     loop();
   }
 
-  // Contact form: validates, then opens the visitor's email app with the message filled in
+  // Contact form: Web3Forms primary -> Google Apps Script fallback -> mailto/WhatsApp fail-safe
+  const WEB3FORMS_ACCESS_KEY = "9d01bebb-7321-4ec1-8ce7-b0b39d14c58e";
+  const GOOGLE_SCRIPT_URL = "";
+
   const form = document.getElementById("contact-form");
-  const note = form.querySelector(".form__note");
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const data = new FormData(form);
-    const name = (data.get("name") || "").toString().trim();
-    const email = (data.get("email") || "").toString().trim();
-    const message = (data.get("message") || "").toString().trim();
-    const types = data.getAll("type").join(", ");
-    const budget = data.get("budget");
+  const submitBtn = form?.querySelector('button[type="submit"]');
+  const note = form?.querySelector(".form__note");
 
-    let ok = true;
-    [["f-name", name], ["f-email", /^\S+@\S+\.\S+$/.test(email) ? email : ""], ["f-msg", message]].forEach(([id, val]) => {
-      const field = document.getElementById(id).closest(".field");
-      field.classList.toggle("has-error", !val);
-      if (!val) ok = false;
+  const escapeHTML = (str) =>
+    String(str).replace(/[&<>'"]/g, (tag) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "'": "&#39;",
+      '"': "&quot;"
+    }[tag] || tag));
+
+  const setFormStatus = (html, isSuccess = true) => {
+    if (!note) return;
+    note.classList.toggle("is-success", isSuccess);
+    note.classList.toggle("is-error", !isSuccess);
+    note.innerHTML = html;
+  };
+
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = (data.get("name") || "").toString().trim();
+      const email = (data.get("email") || "").toString().trim();
+      const message = (data.get("message") || "").toString().trim();
+      const types = data.getAll("type").join(", ");
+      const budget = (data.get("budget") || "").toString().trim() || "To be discussed";
+
+      let ok = true;
+      [["f-name", name], ["f-email", /^\S+@\S+\.\S+$/.test(email) ? email : ""], ["f-msg", message]].forEach(([id, val]) => {
+        const field = document.getElementById(id).closest(".field");
+        field.classList.toggle("has-error", !val);
+        if (!val) ok = false;
+      });
+      if (!ok) {
+        setFormStatus("Please fill in your name, a valid email and a few project details.", false);
+        return;
+      }
+
+      const originalBtnHTML = submitBtn ? submitBtn.innerHTML : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+      }
+      if (note) {
+        note.classList.remove("is-success", "is-error");
+        note.textContent = "";
+      }
+
+      const subject = `New Portfolio Enquiry: ${name} (${budget})`;
+      const lines = [`Client Name: ${name}`, `Client Email: ${email}`];
+      if (types) lines.push(`Looking for: ${types}`);
+      lines.push(`Budget Tier: ${budget}`, "", "Project Scope / Requirements:", message);
+      const body = lines.join("\n");
+
+      const mailtoHref = `mailto:alokhegde2@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const waHref = `https://wa.me/919739245041?text=${encodeURIComponent(`Hi Alok, I am ${name} (${email}).${types ? ` Need: ${types}.` : ""} Budget: ${budget}. Project details: ${message}`)}`;
+
+      try {
+        // 1. Web3Forms Delivery
+        if (WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY.trim() !== "") {
+          const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY.trim(),
+              name,
+              email,
+              type: types || "Not specified",
+              budget,
+              message,
+              subject,
+              from_name: "Alok Hegde Portfolio"
+            })
+          });
+
+          const result = await response.json();
+          if (response.ok && result.success) {
+            setFormStatus(`Thank you ${escapeHTML(name)}! Your enquiry has been sent to alokhegde2@gmail.com. I will respond shortly.`, true);
+            form.reset();
+            return;
+          }
+          throw new Error(result.message || "Web3Forms dispatch failed");
+        }
+
+        // 2. Google Apps Script Delivery (Logs in Google Sheet + emails inbox)
+        if (GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes("AlokHegdePortfolioApi")) {
+          const scriptData = new FormData(form);
+          scriptData.append("timestamp", new Date().toISOString());
+          if (types) scriptData.append("projectType", types);
+
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            body: scriptData,
+            mode: "no-cors"
+          });
+
+          setFormStatus(`Thank you ${escapeHTML(name)}! Your enquiry has been logged and sent to Alok Hegde.`, true);
+          form.reset();
+          return;
+        }
+
+        // 3. Direct Email & WhatsApp Fail-Safe
+        window.location.href = mailtoHref;
+        setFormStatus(
+          `Opening your email app for alokhegde2@gmail.com. Or send directly: ` +
+          `<a href="${waHref}" target="_blank" rel="noopener">WhatsApp</a> · <a href="${mailtoHref}">Email Client</a>`,
+          true
+        );
+      } catch (err) {
+        console.error("Submission error:", err);
+        setFormStatus(
+          `Gateway error: ${escapeHTML(err.message || "Network error")}. Send directly: ` +
+          `<a href="${mailtoHref}">Email</a> · <a href="${waHref}" target="_blank" rel="noopener">WhatsApp</a>`,
+          false
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHTML;
+        }
+      }
     });
-    if (!ok) { note.textContent = "Please fill in your name, a valid email and a few project details."; return; }
-
-    const subject = `New project enquiry from ${name}`;
-    const lines = [`Name: ${name}`, `Email: ${email}`];
-    if (types) lines.push(`Looking for: ${types}`);
-    if (budget) lines.push(`Budget: ${budget}`);
-    lines.push("", message);
-    const body = lines.join("\n");
-
-    window.location.href = `mailto:alokhegde2@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    note.textContent = "Opening your email app… If nothing happens, email alokhegde2@gmail.com directly.";
-  });
+  }
 
   // Footer: year + local time in Mangaluru
   document.getElementById("year").textContent = new Date().getFullYear();

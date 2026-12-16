@@ -70,6 +70,7 @@ body.has-pointer .cursor-glow { opacity: 1; }
 .btn--ghost:hover { border-color: var(--text); }
 .btn--small { padding: 11px 18px; font-size: 14px; }
 .btn--full { width: 100%; }
+.btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
 
 /* ---------- nav ---------- */
 .nav {
@@ -346,6 +347,9 @@ a.project:hover .project__arrow { background: var(--accent); color: var(--accent
 .chips input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 .form__note { font-size: 14px; color: var(--muted); min-height: 1.4em; text-align: center; }
+.form__note.is-success { color: var(--accent); }
+.form__note.is-error { color: #ff6b6b; }
+.form__note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- footer ---------- */
 .footer { padding: 40px 0 32px; overflow: hidden; }
