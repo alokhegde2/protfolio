@@ -1,0 +1,206 @@
+/* Colours, corners and sizes come from the app: RideTheme.kt and RideControls.kt */
+:root {
+  color-scheme: light;
+  --yellow: #ffe100;
+  --ink: #0b0b0d;
+  --green: #00c853;
+  --red: #d50000;
+  --page: linear-gradient(135deg, #fbe6fb, #e6ecf9, #e2f5ef, #fbfdfc);
+  --surface: #fff;
+  --button: #efeff2;
+  --text: #0b0b0d;
+  --muted: #55555e;
+  --line: #d5d5dc;
+  --primary: #0b0b0d;
+  --on-primary: #fff;
+  --map: url(map.svg);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0d;
+  --surface: #1a1d22;
+  --button: #30343b;
+  --text: #fff;
+  --muted: #c3c6cd;
+  --line: #454a53;
+  --primary: #ffe100;
+  --on-primary: #0b0b0d;
+  --map: url(map-night.svg);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--page) no-repeat top / 100% 1200px; color: var(--text); font: 400 17px/1.55 "Poppins", system-ui, -apple-system, sans-serif; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+ol { list-style: none; }
+button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.muted { color: var(--muted); }
+/* Full-width bands, with the content as wide as .wrap */
+section { padding: 104px max(20px, calc(50% - 560px)); color: var(--text); }
+h1, h2, h3 { font-weight: 700; text-wrap: balance; }
+h1 { font-size: clamp(44px, 8vw, 92px); line-height: 1; letter-spacing: -0.035em; }
+h2 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.1; letter-spacing: -0.025em; }
+h3 { font-size: 22px; line-height: 1.27; }
+.lead { max-width: 600px; margin: 16px 0 40px; font-size: 19px; color: var(--muted); }
+
+/* ---------- section backgrounds ---------- */
+.plain { background: #fff; --surface: #eff3f8; }
+.tint { background: #dfe8f8; }
+.night {
+  background: #0e141c; color-scheme: dark;
+  --surface: #1a1d22; --button: #30343b; --text: #fff; --muted: #c3c6cd; --line: #454a53;
+  --primary: #ffe100; --on-primary: #0b0b0d;
+}
+[data-theme="dark"] .plain { background: #0b0b0d; --surface: #1a1d22; }
+[data-theme="dark"] :is(.night, .tint) { background: #1a1d22; --surface: #2a2e35; --button: #3d424b; --line: #555b66; }
+
+/* ---------- app parts ---------- */
+.card { background: var(--surface); border-radius: 28px; padding: 20px; }
+.circle {
+  flex: none; display: grid; place-items: center; width: 52px; height: 52px;
+  border-radius: 50%; background: var(--yellow); color: var(--ink);
+}
+.icon { width: 26px; height: 26px; fill: currentColor; }
+.heading { display: flex; align-items: center; gap: 16px; }
+.heading p { line-height: 1.4; }
+.buttons { display: flex; gap: 16px; margin-top: 16px; }
+.key {
+  flex: 1; min-height: 76px; padding: 8px 4px; border-radius: 38px; background: var(--button);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-size: 16px; line-height: 1.5; font-weight: 700; text-align: center;
+}
+.key .icon { width: 28px; height: 28px; }
+.key--main { background: var(--primary); color: var(--on-primary); }
+.key--play { background: var(--yellow); color: var(--ink); }
+.key--answer { background: var(--green); color: #000; }
+.key--reject { background: var(--red); color: #fff; }
+.big-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 72px; padding: 0 36px;
+  border-radius: 38px; background: var(--primary); color: var(--on-primary); font-weight: 500; text-decoration: none;
+}
+.big-button:hover { background: var(--on-primary); color: var(--primary); }
+
+/* ---------- top ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 24px; }
+.top img { width: 164px; }
+[data-theme="dark"] .logo-day, :root:not([data-theme="dark"]) .logo-night { display: none; }
+.top nav { display: flex; gap: 28px; margin-left: auto; }
+.theme { background: var(--surface); color: var(--text); }
+.theme:hover { background: var(--yellow); color: var(--ink); }
+.top nav a { padding-block: 12px; text-decoration: none; font-weight: 500; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+.hero { padding-top: 56px; padding-bottom: 72px; }
+.hero__text { display: flex; align-items: end; justify-content: space-between; gap: 32px 64px; flex-wrap: wrap; }
+.hero__text p { flex: 1 1 340px; max-width: 460px; font-size: 19px; }
+.banner { width: 100%; margin-top: 48px; border-radius: 28px; aspect-ratio: 2 / 1; object-fit: cover; object-position: 30% 87%; }
+.hero__foot { margin-top: 24px; }
+
+/* ---------- controls demo ---------- */
+.demo {
+  display: grid; grid-template: "moments handlebar" auto "pocket handlebar" 1fr / 1fr 1fr;
+  gap: 40px 64px;
+}
+.demo h3 { margin-bottom: 12px; }
+.demo .card h3 { margin: 0; }
+.moments { grid-area: moments; display: grid; gap: 8px; padding: 12px; }
+.moments button {
+  display: flex; align-items: center; gap: 16px; min-height: 76px; padding: 12px;
+  border-radius: 20px; text-align: left;
+}
+.moments button:hover, .moments [aria-pressed="true"] { background: var(--button); }
+.moments b, .moments small { display: block; line-height: 1.4; }
+.moments small { font-size: 15px; color: var(--muted); }
+.handlebar { grid-area: handlebar; width: min(100%, 372px); margin-inline: auto; }
+.pocket { grid-area: pocket; }
+.pocket .card p { font-weight: 500; }
+.pocket .card h3 { font-size: 15px; font-weight: 400; color: var(--muted); }
+.pocket > p { margin-top: 12px; }
+.phone { padding: 10px; border-radius: 48px; background: #0b0b0d; box-shadow: 0 0 0 1px var(--line); }
+.map {
+  --bike-y: 120px; position: relative; overflow: hidden;
+  display: flex; align-items: flex-end; height: 660px; padding: 8px 8px 20px;
+  border-radius: 38px; background: #a9d3ee;
+}
+/* The map slides under the bike. Its size matches map.svg and the route points in main.js. */
+.road {
+  position: absolute; top: var(--bike-y); left: 50%; width: 1606px; height: 1694px;
+  background: var(--map); transform: translate(-1364px, -275px);
+}
+.bike { position: absolute; top: calc(var(--bike-y) - 27px); left: calc(50% - 18px); }
+.ride-note { display: flex; justify-content: space-between; align-items: center; padding: 0 12px; font-size: 13px; color: var(--muted); }
+.ride-note button { min-height: 44px; font-weight: 500; text-decoration: underline; }
+.map .card { position: relative; width: 100%; border: 1px solid var(--line); }
+.map .buttons { gap: 12px; }
+.ride-button { position: relative; margin: 0 4px 120px auto; padding: 2px; border-radius: 50%; background: #fff; }
+.ride-button img { border-radius: 50%; }
+button.key:active { background: var(--text); color: var(--surface); }
+
+/* ---------- setup ---------- */
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 48px; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps h3::before { content: counter(step) ". "; }
+.steps p { margin-top: 8px; color: var(--muted); }
+
+/* ---------- test chart: a real table, so the numbers read without the bars ---------- */
+.chart { width: 100%; border-collapse: collapse; }
+.chart caption { text-align: left; padding-bottom: 20px; }
+.chart caption strong { display: block; font-size: 22px; line-height: 1.27; }
+.chart th { width: 32%; padding: 14px 20px 14px 0; text-align: left; font-weight: 500; line-height: 1.35; }
+.chart td:last-child { width: 84px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chart .track { height: 60px; }
+/* The grey pill is the 1 second limit, the fill is the measured time */
+.bar, .bar::before { display: block; height: 24px; border-radius: 12px; }
+.bar { background: var(--line); }
+.bar::before { content: ""; width: calc(var(--seconds) * 100%); background: var(--primary); }
+.split.features { gap: 20px; margin-top: 20px; }
+.feature { display: flex; align-items: center; gap: 20px; }
+.tile {
+  flex: none; width: 80px; border-radius: 24px; background: var(--yellow);
+  fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
+}
+.tile .fill { fill: var(--ink); }
+.limit { margin-top: 12px; font-size: 15px; color: var(--muted); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; margin-top: 48px; }
+.split p { margin-top: 8px; color: var(--muted); }
+
+/* ---------- end ---------- */
+.end { padding: 88px 0 32px; background: var(--yellow); color: var(--ink); }
+.end p { max-width: 560px; margin: 16px 0 32px; font-size: 19px; }
+.end .big-button { background: var(--ink); color: #fff; }
+.end .big-button:hover { background: #fff; color: var(--ink); }
+.end :focus-visible { outline-color: var(--ink); }
+.credit { display: flex; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; margin-top: 72px; font-size: 15px; }
+
+@media (max-width: 860px) {
+  section { padding-block: 72px; }
+  .roles, .steps, .split { grid-template-columns: 1fr; }
+  .demo { grid-template: "moments" "handlebar" "pocket" / 1fr; gap: 24px; }
+  .roles { gap: 16px; }
+  .steps { gap: 28px; }
+  .end { padding-top: 72px; }
+}
+@media (max-width: 640px) {
+  .top nav { display: none; }
+  .hero { padding-top: 32px; padding-bottom: 56px; }
+  .banner { margin-top: 32px; aspect-ratio: 4 / 3; }
+  .buttons { gap: 12px; }
+  /* Small tabs, so the buttons and the phone fit on one screen. */
+  .moments { grid-template-columns: repeat(3, 1fr); }
+  .moments button { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 4px; text-align: center; }
+  .moments b { font-size: 14px; }
+  .moments small { display: none; }
+  .map { --bike-y: 64px; height: 480px; }
+  .handlebar > h3 { display: none; }
+  .demo { gap: 16px; }
+  .chart th { width: 42%; padding-right: 12px; font-size: 15px; }
+  .chart td:last-child { width: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

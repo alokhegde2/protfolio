@@ -257,6 +257,10 @@ body.has-pointer .cursor-glow { opacity: 1; }
 .float-card__ok { font-size: 13px; color: #4ade80; margin-top: 4px; }
 .float-chip--gold { left: 6%; bottom: 90px; background: #fff8ec; color: #8a6410; }
 
+/* Throtwin (app brand: yellow and ink) */
+.case--throtwin { background: radial-gradient(120% 90% at 100% 0%, rgba(255,225,0,0.16), transparent 55%), linear-gradient(160deg, #16160f, #0d0d0c); }
+.case__glow--throtwin { background: radial-gradient(circle, rgba(255,225,0,0.28), transparent 70%); }
+
 /* ---------- more projects ---------- */
 .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .project {
